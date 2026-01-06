@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalos Corporativos | Curaduría de Impacto</title>
+    
+    <!-- Meta SEO Básico -->
+    <meta name="description" content="Regalos corporativos de alta gama. Objetos que cuentan historias, calidad que permanece.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Iconos (Phosphor Icons - Estilo fino y elegante) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuración de Marca (Tailwind Custom Config) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1E293B',    /* Craft Navy */
+                            gold: '#D4AF37',    /* Premium Gold */
+                            white: '#FFFFFF',   /* Studio White */
+                            paper: '#F1F5F9',   /* Paper Texture */
+                            charcoal: '#334155' /* Charcoal Text */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para suavizar scroll y detalles finos */
+        html {
+            scroll-behavior: smooth;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(to right, #D4AF37, #F2C94C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-overlay {
+            background: linear-gradient(rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.7));
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-charcoal bg-white antialiased">
+
+    <!-- Notificación Toast (Oculta por defecto) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-brand-navy text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-24 transition-transform duration-300 z-50 flex items-center gap-3">
+        <i class="ph ph-check-circle text-brand-gold text-2xl"></i>
+        <div>
+            <h4 class="font-serif font-bold text-sm">Producto Agregado</h4>
+            <p class="text-xs text-gray-300">Se añadió a tu solicitud de cotización.</p>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="text-brand-gold text-3xl">
+                        <i class="ph ph-infinity"></i> <!-- Isotipo Lazo Infinito -->
+                    </div>
+                    <span class="font-serif font-bold text-2xl text-brand-navy tracking-tight">
+                        Regalos<span class="font-sans font-light text-brand-charcoal text-lg ml-1">Corporativos</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-brand-charcoal hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">Inicio</a>
+                    <a href="#coleccion" class="text-brand-charcoal hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">Colección</a>
+                    <a href="#manifiesto" class="text-brand-charcoal hover:text-brand-gold transition-colors text-sm font-medium uppercase tracking-wider">Filosofía</a>
+                    <button onclick="scrollToContact()" class="bg-brand-navy text-white px-6 py-2.5 rounded hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 font-medium text-sm shadow-lg">
+                        Solicitar Cotización
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-navy hover:text-brand-gold focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#inicio" class="block px-3 py-3 text-brand-navy font-medium hover:bg-brand-paper hover:text-brand-gold">Inicio</a>
+                <a href="#coleccion" class="block px-3 py-3 text-brand-navy font-medium hover:bg-brand-paper hover:text-brand-gold">Colección</a>
+                <a href="#manifiesto" class="block px-3 py-3 text-brand-navy font-medium hover:bg-brand-paper hover:text-brand-gold">Filosofía</a>
+                <a href="#contacto" class="block px-3 py-3 text-brand-gold font-bold hover:bg-brand-paper">Solicitar Cotización</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Oficina ejecutiva elegante" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center max-w-4xl px-4 sm:px-6 lg:px-8 mt-16">
+            <span class="block text-brand-gold font-sans font-medium tracking-[0.2em] uppercase text-sm mb-4 animate-fade-in-up">Curaduría de Precisión</span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Objetos que cuentan <br> <span class="text-brand-gold italic">historias.</span>
+            </h1>
+            <p class="mt-4 text-xl text-gray-300 font-light max-w-2xl mx-auto mb-10">
+                Elevamos el estándar del merchandising corporativo. Diseñamos experiencias tangibles que conectan marcas con personas.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#coleccion" class="bg-brand-gold text-brand-navy px-8 py-4 rounded font-bold hover:bg-white transition-all duration-300 shadow-lg shadow-brand-gold/20">
+                    Ver Catálogo 2024
+                </a>
+                <a href="#contacto" class="border border-white text-white px-8 py-4 rounded font-medium hover:bg-white hover:text-brand-navy transition-all duration-300">
+                    Agendar Asesoría
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto / Value Prop -->
+    <section id="manifiesto" class="py-24 bg-brand-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl text-brand-navy font-bold mb-4">Nuestro Manifiesto</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="text-center group p-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl cursor-default">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy text-brand-gold rounded-full flex items-center justify-center mb-6 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="ph ph-diamond"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-navy">Calidad Tangible</h3>
+                    <p class="text-brand-charcoal font-light leading-relaxed">
+                        Si no es algo que nosotros usaríamos con orgullo en nuestra propia oficina, no lo vendemos. Sin excepciones.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center group p-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl cursor-default">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy text-brand-gold rounded-full flex items-center justify-center mb-6 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="ph ph-package"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-navy">Logística Invisible</h3>
+                    <p class="text-brand-charcoal font-light leading-relaxed">
+                        La magia del regalo está en que llegue perfecto y a tiempo. Gestionamos el almacenamiento y distribución.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center group p-6 rounded-xl hover:bg-white transition-all duration-300 hover:shadow-xl cursor-default">
+                    <div class="w-16 h-16 mx-auto bg-brand-navy text-brand-gold rounded-full flex items-center justify-center mb-6 text-3xl group-hover:scale-110 transition-transform">
+                        <i class="ph ph-fingerprint"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-navy">Personalización Real</h3>
+                    <p class="text-brand-charcoal font-light leading-relaxed">
+                        No solo ponemos logos. Creamos objetos de diseño que integran tu identidad visual de manera orgánica.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Grid -->
+    <section id="coleccion" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-brand-gold font-bold text-sm tracking-widest uppercase">Catálogo Selecto</span>
+                    <h2 class="font-serif text-4xl text-brand-navy font-bold mt-2">Nuestros Favoritos</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center text-brand-navy hover:text-brand-gold font-medium transition-colors border-b border-brand-navy hover:border-brand-gold pb-1">
+                    Ver catálogo completo <i class="ph ph-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="group card-hover bg-white rounded-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Kit Bienvenida" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-brand-gold text-brand-navy text-xs font-bold px-2 py-1 rounded">PREMIUM</div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">Onboarding</p>
+                        <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Welcome Kit "Executive"</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Botella térmica mate, libreta Moleskine personalizada y bolígrafo metálico.</p>
+                        <button onclick="addToQuote('Welcome Kit Executive')" class="w-full border border-brand-navy text-brand-navy py-2 rounded text-sm font-medium hover:bg-brand-navy hover:text-white transition-colors flex justify-center items-center gap-2">
+                            <i class="ph ph-plus"></i> Cotizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group card-hover bg-white rounded-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tecnología" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">Tech</p>
+                        <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Powerbank Madera & Tech</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Batería externa con acabado en madera de bambú certificada y carga rápida.</p>
+                        <button onclick="addToQuote('Powerbank Madera')" class="w-full border border-brand-navy text-brand-navy py-2 rounded text-sm font-medium hover:bg-brand-navy hover:text-white transition-colors flex justify-center items-center gap-2">
+                            <i class="ph ph-plus"></i> Cotizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group card-hover bg-white rounded-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1517254797898-04ecd25293af?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Escritorio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-brand-navy text-white text-xs font-bold px-2 py-1 rounded">BEST SELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">Oficina</p>
+                        <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Set Escritorio Minimal</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Organizador de escritorio en concreto y cuero vegano.</p>
+                        <button onclick="addToQuote('Set Escritorio Minimal')" class="w-full border border-brand-navy text-brand-navy py-2 rounded text-sm font-medium hover:bg-brand-navy hover:text-white transition-colors flex justify-center items-center gap-2">
+                            <i class="ph ph-plus"></i> Cotizar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group card-hover bg-white rounded-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1512418490979-92798cec1380?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Experiencia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-gray-500 mb-1 uppercase tracking-wide">Gourmet</p>
+                        <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Sommelier Box</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Kit de vinos con accesorios premium y copas de cristal personalizadas.</p>
+                        <button onclick="addToQuote('Sommelier Box')" class="w-full border border-brand-navy text-brand-navy py-2 rounded text-sm font-medium hover:bg-brand-navy hover:text-white transition-colors flex justify-center items-center gap-2">
+                            <i class="ph ph-plus"></i> Cotizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center md:hidden">
+                <a href="#" class="inline-flex items-center text-brand-navy hover:text-brand-gold font-medium transition-colors border-b border-brand-navy hover:border-brand-gold pb-1">
+                    Ver catálogo completo <i class="ph ph-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="py-16 bg-brand-navy text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-brand-gold font-sans text-sm tracking-widest uppercase mb-8">Empresas que confían en nosotros</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Logos Placeholder (usando texto estilizado para demo) -->
+                <h3 class="text-2xl font-serif font-bold">TECHNOVA</h3>
+                <h3 class="text-2xl font-serif font-bold">LUMINA BANK</h3>
+                <h3 class="text-2xl font-serif font-bold">GREEN CORP</h3>
+                <h3 class="text-2xl font-serif font-bold">VARGAS GROUP</h3>
+                <h3 class="text-2xl font-serif font-bold">OMEGA</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-brand-paper relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Contact Info Side -->
+                <div class="bg-brand-navy text-white p-10 md:w-2/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold mb-6">Hablemos de tu proyecto</h3>
+                        <p class="text-gray-300 mb-8 font-light text-sm">
+                            Cuéntanos qué necesitas. Un asesor experto se pondrá en contacto contigo en menos de 24 horas.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <i class="ph ph-phone text-brand-gold text-xl"></i>
+                                <span class="text-sm">+56 9 1234 5678</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="ph ph-envelope text-brand-gold text-xl"></i>
+                                <span class="text-sm">hola@regaloscorp.cl</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="ph ph-map-pin text-brand-gold text-xl"></i>
+                                <span class="text-sm">Las Condes, Santiago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                         <div class="text-brand-gold text-3xl">
+                            <i class="ph ph-infinity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="p-10 md:w-3/5">
+                    <form onsubmit="event.preventDefault(); submitForm();" class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-brand-charcoal uppercase mb-1">Nombre</label>
+                                <input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-gold transition-colors bg-transparent" placeholder="Tu nombre" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-charcoal uppercase mb-1">Empresa</label>
+                                <input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-gold transition-colors bg-transparent" placeholder="Nombre empresa">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-charcoal uppercase mb-1">Email</label>
+                            <input type="email" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-gold transition-colors bg-transparent" placeholder="ejemplo@empresa.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-charcoal uppercase mb-1">Mensaje o Producto de interés</label>
+                            <textarea rows="3" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-gold transition-colors bg-transparent resize-none" placeholder="Estoy interesado en los kits de bienvenida..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-navy text-white py-3 rounded hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 font-bold mt-4">
+                            Enviar Solicitud
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <i class="ph ph-infinity text-brand-gold text-2xl"></i>
+                        <span class="font-serif font-bold text-xl">RegalosCorp</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Elevando la experiencia del regalo corporativo a través del diseño, la calidad y la estrategia de marca.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-serif font-bold mb-4">Explorar</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Catálogo 2024</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Kits de Bienvenida</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Regalos Ecológicos</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Tecnología Premium</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif font-bold mb-4">Empresa</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Proceso de Trabajo</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-brand-gold transition-colors">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-xs">© 2024 Regalos Corporativos. Todos los derechos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0 text-gray-400">
+                    <a href="#" class="hover:text-brand-gold transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                    <a href="#" class="hover:text-brand-gold transition-colors"><i class="ph ph-linkedin-logo text-xl"></i></a>
+                    <a href="#" class="hover:text-brand-gold transition-colors"><i class="ph ph-whatsapp-logo text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Funcionalidad -->
+    <script>
+        // Toggle Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking links
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('py-2');
+            }
+        });
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('p').textContent = message;
+            toast.classList.remove('translate-y-24'); // Show
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24'); // Hide
+            }, 3000);
+        }
+
+        // Add to Quote Logic
+        function addToQuote(productName) {
+            showToast(`"${productName}" añadido al presupuesto.`);
+        }
+
+        // Form Submit Logic
+        function submitForm() {
+            const btn = document.querySelector('form button');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Enviando...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            setTimeout(() => {
+                showToast('Solicitud enviada correctamente.');
+                document.querySelector('form').reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }, 1500);
+        }
+
+        function scrollToContact() {
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
